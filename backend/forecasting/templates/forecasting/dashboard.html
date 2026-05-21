@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Demand Forecast | Tanzania</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .alert-critical {
+            background: #d32f2f;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        .blood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .blood-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            background: #d32f2f;
+            color: white;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .card-body {
+            padding: 15px;
+        }
+        .stock-current {
+            text-align: center;
+            padding: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .stock-low { color: #f44336; }
+        .stock-critical { color: #d32f2f; animation: pulse 1s infinite; }
+        .predictions {
+            margin-top: 15px;
+        }
+        .prediction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        .shortage { color: #f44336; font-weight: bold; }
+        .warning { background: #ffeb3b; padding: 10px; border-radius: 5px; margin-top: 10px; text-align: center; }
+        .refresh-btn {
+            background: #2196f3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔮 AI Blood Demand Forecast</h1>
+            <p>Predicting blood shortages 7 days in advance</p>
+        </div>
+        
+        <div id="criticalAlert" class="alert-critical" style="display:none;">
+            🚨🚨🚨 CRITICAL SHORTAGE ALERT! Some blood types will run out in the next 24 hours! 🚨🚨🚨
+        </div>
+        
+        <button class="refresh-btn" onclick="loadForecast()">🔄 Refresh Forecast</button>
+        
+        <div id="forecastGrid" class="blood-grid">
+            <div>Loading forecast data...</div>
+        </div>
+    </div>
+    
+    <script>
+        async function loadForecast() {
+            try {
+                const response = await fetch('/forecast/api/forecast/');
+                const data = await response.json();
+                
+                let hasCritical = false;
+                const grid = document.getElementById('forecastGrid');
+                grid.innerHTML = '';
+                
+                data.forecast.forEach(item => {
+                    const firstPrediction = item.predictions[0];
+                    const isLow = item.current_stock < 10;
+                    const isCritical = item.current_stock < 0 || firstPrediction.will_shortage;
+                    
+                    if (isCritical) hasCritical = true;
+                    
+                    const card = document.createElement('div');
+                    card.className = 'blood-card';
+                    card.innerHTML = `
+                        <div class="card-header">${item.blood_type}</div>
+                        <div class="card-body">
+                            <div class="stock-current ${isCritical ? 'stock-critical' : (isLow ? 'stock-low' : '')}">
+                                Current Stock: <span style="font-size:32px;">${item.current_stock}</span> units
+                            </div>
+                            <div class="predictions">
+                                <strong>📊 7-Day Forecast:</strong><br>
+                                ${item.predictions.slice(0, 3).map(p => `
+                                    <div class="prediction-item">
+                                        <span>${p.date.substring(5)} (${p.day.substring(0,3)})</span>
+                                        <span>Need: ${p.predicted_demand} units</span>
+                                        ${p.will_shortage ? '<span class="shortage">⚠️ SHORTAGE: ' + p.shortage_units + ' units</span>' : '<span>✅ OK</span>'}
+                                    </div>
+                                `).join('')}
+                                ${item.days_with_shortage > 0 ? `
+                                    <div class="warning">
+                                        ⚠️ ${item.days_with_shortage} days with shortage expected!
+                                        <br>Need ${item.total_predicted_7days} units in 7 days
+                                    </div>
+                                ` : '<div class="warning">✅ No shortage expected this week</div>'}
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                
+                if (hasCritical) {
+                    document.getElementById('criticalAlert').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('forecastGrid').innerHTML = '<div>Error loading forecast</div>';
+            }
+        }
+        
+        loadForecast();
+        setInterval(loadForecast, 60000); // Refresh every minute
+    </script>
+</body>
+</html>

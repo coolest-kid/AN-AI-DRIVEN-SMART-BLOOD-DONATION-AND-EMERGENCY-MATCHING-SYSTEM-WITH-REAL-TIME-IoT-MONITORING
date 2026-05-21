@@ -1,0 +1,360 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard | Blood Donation Tanzania</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .search-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .search-card h2 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #d32f2f;
+        }
+        
+        .btn-search {
+            background: #d32f2f;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .btn-search:hover {
+            background: #b71c1c;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+        
+        .donor-header {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .donor-header h2 {
+            font-size: 24px;
+        }
+        
+        .info-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #d32f2f;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .info-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+        
+        .eligible { color: #4caf50; }
+        .not-eligible { color: #f44336; }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .badge-success { background: #4caf50; color: white; }
+        .badge-danger { background: #f44336; color: white; }
+        .badge-warning { background: #ff9800; color: white; }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .register-link a {
+            color: #d32f2f;
+            text-decoration: none;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+        }
+        
+        .icon-img {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        
+        .icon-small {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .info-value { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="{% static 'images/logo1.png' %}" class="icon-small" alt="blood" style="width: 20px; height: 40px; vertical-align: middle; margin-right: 10px;">
+            <h1>Donor Dashboard</h1>
+            <p>Check your donation status and history</p>
+        </div>
+        
+        <div class="search-card" id="searchCard">
+            <img src="{% static 'images/search.png' %}" class="icon-small" alt="search">
+            <h2>Find Your Information</h2>
+            <p>Enter the phone number you used during registration</p>
+            <input type="tel" id="phoneInput" class="search-box" placeholder="Example: 0712345678">
+            <button class="btn-search" onclick="searchDonor()">
+                <img src="{% static 'images/search.png' %}" class="icon-img" alt="search"> Search My Information
+            </button>
+        </div>
+         <div style="text-align: center; margin-top: 20px;">
+    <a href="/donor/index/" style="color: #FFF; text-decoration: none; font-weight: bold;">
+        ← Back to Home
+    </a>
+        <div class="result-card" id="resultCard">
+            <div id="resultContent"></div>
+        </div>
+        
+        <div class="footer">
+            <p>Not registered yet? <a href="/donor/register/" style="color: white; text-decoration: underline;">Register here</a> to become a blood donor</p>
+        </div>
+    </div>
+
+               
+</div>
+    
+    <script>
+        async function searchDonor() {
+            const phone = document.getElementById('phoneInput').value.trim();
+            const resultCard = document.getElementById('resultCard');
+            const resultContent = document.getElementById('resultContent');
+            
+            if (!phone) {
+                resultContent.innerHTML = `
+                    <div class="donor-header" style="background: #f44336;">
+                        <h2>Error</h2>
+                    </div>
+                    <div class="info-group">
+                        <p>Please enter your phone number to search.</p>
+                    </div>
+                `;
+                resultCard.style.display = 'block';
+                return;
+            }
+            
+            resultContent.innerHTML = `
+                <div class="donor-header">
+                    <h2>Searching...</h2>
+                </div>
+                <div class="info-group">
+                    <p>Please wait while we find your information...</p>
+                </div>
+            `;
+            resultCard.style.display = 'block';
+            
+            try {
+                const response = await fetch('/donor/api/donor/search/?phone=' + phone);
+                const donor = await response.json();
+                
+                if (donor && !donor.error) {
+                    let donationBadge = '';
+                    let donationStatus = '';
+                    
+                    if (donor.last_donation_date) {
+                        const lastDate = new Date(donor.last_donation_date);
+                        const nextDate = new Date(lastDate);
+                        nextDate.setMonth(nextDate.getMonth() + 3);
+                        const nextDonationDate = nextDate.toLocaleDateString();
+                        const today = new Date();
+                        
+                        if (today >= nextDate) {
+                            donationStatus = 'You are eligible to donate now!';
+                            donationBadge = '<span class="badge badge-success">Eligible Now</span>';
+                        } else {
+                            donationStatus = `You can donate on or after ${nextDonationDate}`;
+                            donationBadge = '<span class="badge badge-warning">Waiting Period</span>';
+                        }
+                    } else {
+                        donationStatus = 'You have no previous donations. You can donate now!';
+                        donationBadge = '<span class="badge badge-success">Eligible Now</span>';
+                    }
+                    
+                    resultContent.innerHTML = `
+                        <div class="donor-header">
+                            <h2>${donor.full_name}</h2>
+                            <p>Welcome to your donor dashboard</p>
+                        </div>
+                        
+                        <div class="info-group">
+                            <div class="info-label">Phone Number</div>
+                            <div class="info-value">${donor.phone}</div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <div class="info-label">Blood Type</div>
+                            <div class="info-value" style="color: #d32f2f; font-size: 28px;">${donor.blood_type}</div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <div class="info-label">Location</div>
+                            <div class="info-value">${donor.region} - ${donor.district}</div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <div class="info-label">Eligibility Status</div>
+                            <div class="info-value ${donor.is_eligible ? 'eligible' : 'not-eligible'}">
+                                ${donor.is_eligible ? 'Eligible to donate blood' : 'Currently not eligible'}
+                            </div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <div class="info-label">Donation Status</div>
+                            <div class="info-value">${donationBadge}</div>
+                            <div style="margin-top: 10px;">${donationStatus}</div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <div class="info-label">Total Donations</div>
+                            <div class="info-value">${donor.total_donations || 0} time(s)</div>
+                        </div>
+
+                        <div class="info-group">
+                            <div class="info-label">First Donation</div>
+                            <div class="info-value">${donor.first_donation_date || 'Not yet'}</div>
+                        </div>
+
+                        <div class="info-group">
+                            <div class="info-label">Last Donation</div>
+                            <div class="info-value">${donor.last_donation_date || 'Not yet'}</div>
+                        </div>
+
+                        <div class="info-group" style="background: #e3f2fd;">
+                            <div class="info-label">Thank You!</div>
+                            <div class="info-value">Every donation saves up to 3 lives!</div>
+                        </div>
+                    `;
+                } else {
+                    resultContent.innerHTML = `
+                        <div class="donor-header" style="background: #ff9800;">
+                            <h2>Donor Not Found</h2>
+                        </div>
+                        <div class="info-group">
+                            <p>We couldn't find a donor with phone number <strong>${phone}</strong>.</p>
+                            <p style="margin-top: 15px;">Please check your number or register as a new donor.</p>
+                        </div>
+                        <div class="register-link">
+                            <a href="/donor/register/" class="btn-search" style="display: inline-block; text-decoration: none;">Register as Donor</a>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                resultContent.innerHTML = `
+                    <div class="donor-header" style="background: #f44336;">
+                        <h2>Error</h2>
+                    </div>
+                    <div class="info-group">
+                        <p>Unable to load donor information. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        document.getElementById('phoneInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchDonor();
+            }
+        });
+    </script>
+</body>
+</html>

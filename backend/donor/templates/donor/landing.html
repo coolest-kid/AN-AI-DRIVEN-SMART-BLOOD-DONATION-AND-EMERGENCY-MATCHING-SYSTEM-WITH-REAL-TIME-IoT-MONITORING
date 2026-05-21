@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Driven Smart Blood Donation | Tanzania</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a2a, #1a1a3a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            padding: 40px;
+        }
+
+        .logo {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            color: #d32f2f;
+        }
+
+        /* Triangle formation */
+        .triangle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 50px 0;
+        }
+
+        .triangle-top {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .triangle-bottom {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .icon-item {
+            text-align: center;
+        }
+
+        .icon-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .icon-label {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(211,47,47,0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(211,47,47,0.6);
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .icon-item img {
+                width: 60px;
+                height: 60px;
+            }
+            .triangle-bottom {
+                gap: 40px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .logo {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo"><img src="{% static 'images/logo1.png' %}" alt="Blood" style="width: 100px; height: 160px;"></div>
+                 <h1>
+            <span class="highlight">AI-Driven</span><br>
+            Smart Blood Donation and Emergency Matching System<br>
+            with Real-Time IoT Monitoring
+        </h1>
+
+
+            <!-- Triangle Formation -->
+        <div class="triangle">
+                     <div class="triangle-bottom">
+                <div class="icon-item">
+                    <img src="{% static 'images/DriveAI.png' %}" alt="AI" style="border-radius: 40px; width: 100px; height: 100px;">
+                    <div class="icon-label">AI Matching</div>
+                </div>
+                <div class="icon-item">
+                    <img src="{% static 'images/IoT.png' %}" alt="IoT" style="width: 180px;height: 180px; border-radius: 30px;">
+                    <div class="icon-label">IoT Monitoring</div>
+                </div>
+            </div>
+        </div>
+
+   
+    
+
+        <a href="/donor/index/" class="btn">Get Started →</a>
+
+        <div class="subtitle">
+            AI-Powered | Real-Time Monitoring | Emergency Response
+        </div>
+    </div>
+</body>
+</html>

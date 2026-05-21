@@ -1,0 +1,11 @@
+[
+{
+  "model": "donor.userprofile",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "role": "donor",
+    "phone": null
+  }
+}
+]

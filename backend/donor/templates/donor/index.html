@@ -1,0 +1,671 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Blood Donation System | Tanzania</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        
+        .logo span {
+            color: #333;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .nav-links a:hover {
+            color: #d32f2f;
+        }
+        
+        /* Staff Badge */
+        .staff-badge {
+            background: #ff9800;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-left: 5px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #d32f2f;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: #d32f2f;
+            transform: translateY(-3px);
+        }
+        
+        /* Button styles */
+        #staffBtn, #adminBtn {
+        transition: transform 0.2s;
+                }
+
+        #staffBtn:hover, #adminBtn:hover {
+        transform: translateY(-2px);
+        }
+        /* Stats Section */
+        .stats {
+            max-width: 1200px;
+            margin: -40px auto 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        
+        /* Donor Search Section */
+        .donor-search {
+            max-width: 600px;
+            margin: -40px auto 60px;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .donor-search h3 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .search-box input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            width: 250px;
+        }
+        
+        .search-box button {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 40px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-icon img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+        
+        .feature-card h3 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+        
+        .staff-only-feature {
+            border-top: 3px solid #ff9800;
+        }
+        
+        .staff-badge-feature {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        
+        /* Blood Stock Preview */
+        .blood-preview {
+            background: white;
+            padding: 40px 20px;
+            margin-bottom: 60px;
+        }
+        
+        .blood-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+        }
+        
+        .blood-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #d32f2f;
+        }
+        
+        .blood-type {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .blood-quantity {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .low {
+            color: #f44336;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 0;
+        }
+        
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .cta .btn-primary {
+            background: white;
+            color: #764ba2;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 12px;
+        }
+        
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+                gap: 5px;
+            }
+                        
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        .result-success {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            margin-top: 15px;
+        }
+        
+        .result-error {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        /* Separator */
+        .separator {
+            color: #ccc;
+            margin: 0 5px;
+        }
+
+
+        .nav-links a[href="/donor/emergency/"] {
+        background: #d32f2f !important;
+        animation: glowRed 1s infinite;
+        }
+
+        @keyframes glowRed {
+            0% {
+            box-shadow: 0 0 5px #d32f2f;
+                }
+                50% {
+            box-shadow: 0 0 20px #ff0000;
+                }
+            100% {
+            box-shadow: 0 0 5px #d32f2f;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+    <img src="{% static '/images/logo.png' %}" alt="Logo" style="width:54px; height:90px; vertical-align:middle; margin-right:8px;">
+    Blood<span>Donation</span>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links" id="navLinks">
+            <!-- PUBLIC LINKS - Everyone sees these -->
+            <a href="/">Home</a>
+            <a href="/donor/register/">Register</a>
+            <a href="/donor/donor-dashboard/">Search My Info</a>
+            <a href="/donor/stock/">Blood Stock</a>
+            <a href="/donor/chatbot/">Chatbot</a>
+            <a href="/donor/emergency/" style="color: white; padding: 5px;">Emergency</a>
+            <br>
+            <br>
+            <br>
+            
+            <!-- STAFF BUTTON - Visible to everyone, but protected -->
+           <a href="/donor/staff-dashboard/" id="staffBtn" style="color:white; padding:0px 0px; border-radius:25px;"><img src="{% static 'images/staff.jpg' %}" style="width:35px; height:35px;"></a>
+            
+            <!-- ADMIN BUTTON - Visible to everyone, but protected -->
+            <a href="/admin/" id="adminBtn" style="background:FFFFFF; color:white; padding:; border-radius:25px;"><img src="{% static 'images/Admin.png' %}" style="width:40px; height:40px;"></a>
+            
+            <!-- LOGIN/LOGOUT - Changes based on auth status -->
+            <a href="/donor/logout/" id="logoutLink">{% load static %}<img src="{% static 'images/logout.jpg' %}" style="width:40px; height:40px;"></a>
+        </div>
+    </div>
+</nav>
+
+
+   <section class="hero">
+    <h1>Save Lives. Donate Blood.</h1>
+    <p>Join thousands of Tanzanians saving lives through blood donation. Every donation saves up to 3 lives!</p>
+    <div class="hero-buttons">
+        <a href="/donor/register/" class="btn btn-outline">
+            <img src="{% static 'images/register.png' %}" style="width:40px; height:40px; margin-right:8px; vertical-align:middle;">
+            Register to Donate
+        </a>
+        <a href="/donor/donor-dashboard/" class="btn btn-outline">
+            <img src="{% static 'images/search.png' %}" style="width:30x; height:30px; margin-right:8px; vertical-align:middle;">Check Your Info</a>
+        <a href="/donor/chatbot/" class="btn btn-outline">
+            <img src="{% static 'images/chatbot.png' %}" style="width:40px; height:40px; margin-right:8px; vertical-align:middle; border-radius: 20px;">
+            Ask Chatbot
+        </a>
+        <a href="/donor/emergency/" class="btn btn-outline">
+            <img src="{% static 'images/emergency.png' %}" style="width:40px; height:40px; margin-right:8px; vertical-align:middle;">
+            Emergency
+        </a>
+    </div>
+</section>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number" id="totalDonors">--</div>
+            <div>Registered Donors</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="totalUnits">--</div>
+            <div>Blood Units Available</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="totalEmergencies">--</div>
+            <div>Emergencies Responded</div>
+        </div>
+    </div>
+    
+    <!-- Donor Search Section -->
+        <div class="donor-search">
+    <h3>
+        <img src="{% static 'images/search.png' %}" style="width:24px; height:24px; margin-right:8px; vertical-align:middle;">
+        Already Registered?
+    </h3>
+    <p>Enter your phone number to check your donation status</p>
+    <div class="search-box">
+        <input type="tel" id="searchPhone" placeholder="Enter phone number (e.g., 0712345678)">
+        <button onclick="searchDonor()">Search</button>
+    </div>
+    <div id="donorResult"></div>
+</div>
+    
+    <div class="features">
+        <h2 class="section-title">Our Features</h2>
+        <div class="features-grid">
+            <!-- PUBLIC FEATURES -->
+            <div class="feature-card">
+                <div class="feature-icon"><img src="{% static '/images/matching.jpg' %}" alt="AI Matching" style="width:100px; height:80px; object-fit:contain;"></div>
+                <h3>AI Donor Matching</h3>
+                <p>Intelligent algorithm matches donors to emergencies based on blood type and location.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"> <img src="{% static '/images/chatbot.png' %}" alt="Swahili Chatbot" style="width:100px; height:100px; object-fit:contain; border-radius:20px;"></div>
+                <h3>Swahili Chatbot</h3>
+                <p>24/7 conversational agent in Swahili and English to assist donors.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"> <img src="{% static '/images/inventory.png' %}" alt="Blood inventory" style="width:100px; height:100px; object-fit:contain; border-radius:20px;"></div>
+                <h3>Blood Inventory</h3>
+                <p>Real-time blood stock tracking across Tanzania.</p>
+            </div>
+            
+            <!-- STAFF ONLY FEATURES -->
+            <div class="feature-card staff-only-feature">
+                <div class="feature-icon"> <img src="{% static '/images/forecast.png' %}" alt="AI Demand Forecasting" style="width:100px; height:100px; object-fit:contain; border-radius: 70px;"></div>
+                <h3>AI Demand Forecasting</h3>
+                <p>Predicts blood shortages 7 days in advance.</p>
+                <div class="staff-badge-feature">🔒 Hospital Staff Only</div>
+            </div>
+            <div class="feature-card staff-only-feature">
+                <div class="feature-icon"> <img src="{% static '/images/hospital.jpg' %}" alt="Hospital Dashboard" style="width:200px; height:120px; object-fit:contain;"></div>
+                <h3>Hospital Dashboard</h3>
+                <p>Real-time blood management for hospitals.</p>
+                <div class="staff-badge-feature">🔒 Hospital Staff Only</div>
+            </div>
+            <div class="feature-card staff-only-feature">
+                <div class="feature-icon"> <img src="{% static '/images/sms.png' %}" alt="sms alert" style="width:100px; height:100px; object-fit:contain;"></div>
+                <h3>SMS Alerts</h3>
+                <p>Instant emergency notifications to donors.</p>
+                <div class="staff-badge-feature">🔒 Hospital Staff Only</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="blood-preview">
+        <h2 class="section-title">Current Blood Stock</h2>
+        <div class="blood-grid" id="bloodPreview">
+            <div>Loading blood stock...</div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/donor/stock/" class="btn btn-primary" style="background: #d32f2f; color: white;">View Full Stock</a>
+        </div>
+    </div>
+    
+    <div class="cta">
+        <h2>Ready to Save Lives?</h2>
+        <p>Register today and become a hero in your community.</p>
+        <a href="/donor/register/" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Register Now</a>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 AI-Powered Smart Blood Donation and Emergency Matching System with Real Time IoT Monitoring | Tanzania</p>
+        <!--<p style="margin-top: 10px;">Emergency Hotline: 199 | National Blood Transfusion Service</p>-->
+        <p style="margin-top: 10px;">Developed at MWECAU | Faculty of Science | BScCS Project</p>
+    </div>
+    
+   <script>
+    // Check if user is logged in
+    async function checkUserRole() {
+        try {
+            const response = await fetch('/donor/api/donors/');
+            if (response.status === 401) {
+                // Not logged in - hide logout button
+                const logoutBtn = document.getElementById('logoutLink');
+                if (logoutBtn) logoutBtn.style.display = 'none';
+            } else {
+                // Logged in - show logout button
+                const logoutBtn = document.getElementById('logoutLink');
+                if (logoutBtn) logoutBtn.style.display = 'block';
+            }
+        } catch (error) {
+            const logoutBtn = document.getElementById('logoutLink');
+            if (logoutBtn) logoutBtn.style.display = 'none';
+        }
+    }
+    
+    // Load statistics
+    async function loadStats() {
+        try {
+            const donorsRes = await fetch('/donor/api/donors/');
+            if (donorsRes.status !== 401) {
+                const donors = await donorsRes.json();
+                document.getElementById('totalDonors').innerText = donors.length;
+            }
+            
+            const invRes = await fetch('/donor/api/inventory/');
+            const inventory = await invRes.json();
+            let totalUnits = 0;
+            inventory.forEach(item => totalUnits += item.quantity_units);
+            document.getElementById('totalUnits').innerText = totalUnits;
+            
+            const emergRes = await fetch('/donor/api/emergencies/');
+            if (emergRes.status !== 401) {
+                const emergencies = await emergRes.json();
+                document.getElementById('totalEmergencies').innerText = emergencies.length;
+            }
+            
+            const bloodGrid = document.getElementById('bloodPreview');
+            if (bloodGrid) {
+                bloodGrid.innerHTML = '';
+                inventory.forEach(item => {
+                    const isLow = item.quantity_units < 10;
+                    bloodGrid.innerHTML += `
+                        <div class="blood-item">
+                            <div class="blood-type">${item.blood_type}</div>
+                            <div class="blood-quantity ${isLow ? 'low' : ''}">${item.quantity_units}</div>
+                            <div>${isLow ? '⚠️ Low' : '✅ Available'}</div>
+                        </div>
+                    `;
+                });
+            }
+        } catch (error) {
+            console.error('Error loading stats:', error);
+        }
+    }
+    
+    // Search donor by phone
+   async function searchDonor() {
+    const phone = document.getElementById('searchPhone').value.trim();
+    const resultDiv = document.getElementById('donorResult');
+    
+    if (!phone) {
+        resultDiv.innerHTML = '<div class="result-error">Please enter your phone number</div>';
+        return;
+    }
+    
+    try {
+        const response = await fetch('/donor/api/donor/search/?phone=' + phone);
+        const donor = await response.json();
+        
+        console.log('Donor data:', donor);  // Check browser console
+        
+        if (donor && !donor.error) {
+            resultDiv.innerHTML = `
+                <div class="result-success">
+                    <strong>✅ Donor Found!</strong><br>
+                    Name: ${donor.full_name}<br>
+                    Blood Type: <strong style="color:#d32f2f;">${donor.blood_type}</strong><br>
+                    Location: ${donor.region} - ${donor.district}<br>
+                    Status: ${donor.is_eligible ? '🟢 Eligible to donate' : '🔴 Not eligible'}<br>
+                    <a href="/donor/donor-dashboard/" style="display:inline-block; margin-top:10px; color:#d32f2f;">View Full Dashboard →</a>
+                </div>
+            `;
+        } else {
+            resultDiv.innerHTML = `
+                <div class="result-error">
+                    ❌ Donor not found with phone number ${phone}<br>
+                    <a href="/donor/register/">Register as a donor →</a>
+                </div>
+            `;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        resultDiv.innerHTML = '<div class="result-error">Error searching. Please try again.</div>';
+    }
+}
+    
+    // Run when page loads
+    checkUserRole();
+    loadStats();
+    setInterval(loadStats, 30000);
+</script>
+    
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Blood Donation Chatbot | Tanzania</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .chat-container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .chat-header h1 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .chat-header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .status {
+            font-size: 11px;
+            margin-top: 5px;
+            color: #4caf50;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+        
+        .bot-message {
+            justify-content: flex-start;
+        }
+        
+        .user-message {
+            justify-content: flex-end;
+        }
+        
+        .message-bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .bot-message .message-bubble {
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .user-message .message-bubble {
+            background: #d32f2f;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .quick-reply {
+            background: #f0f0f0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .quick-reply:hover {
+            background: #d32f2f;
+            color: white;
+        }
+        
+        .phone-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .phone-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .phone-input button {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .chat-input-area {
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .chat-input:focus {
+            border-color: #d32f2f;
+        }
+        
+        .send-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .send-btn:hover {
+            background: #b71c1c;
+        }
+        
+        .typing {
+            color: #999;
+            font-size: 12px;
+            padding: 10px;
+            font-style: italic;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 10px;
+            background: #f5f5f5;
+            font-size: 10px;
+            color: #666;
+        }
+        
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🩸 Smart Blood Donation Assistant</h1>
+            <p>Msaidizi wako wa kuchangia damu | Your blood donation assistant</p>
+            <div class="status">● Online | Anayesaidia</div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-bubble">
+                    👋 Hujambo! Mimi ni msaidizi wako wa mfumo wa damu.<br>
+                    Niko hapa kukusaidia kwa:<br>
+                    • 📝 Kujisajili kuchangia damu<br>
+                    • 🩸 Kuangalia aina ya damu inayohitajika<br>
+                    • ✅ Kuangalia sifa zako za kuchangia<br>
+                    • 📍 Kupata hospitali za karibu<br><br>
+                    <strong>Chagua chaguo hapa chini:</strong>
+                </div>
+            </div>
+            <div class="quick-replies" id="quickReplies">
+                <div class="quick-reply" onclick="startRegistration()">📝 Sajili</div>
+                <div class="quick-reply" onclick="checkEligibility()">✅ Sifa</div>
+                <div class="quick-reply" onclick="showBloodTypes()">🩸 Aina za Damu</div>
+                <div class="quick-reply" onclick="emergencyHelp()">🚨 Dharura</div>
+            </div>
+        </div>
+        
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Andika ujumbe wako hapa...">
+            <button class="send-btn" onclick="sendMessage()">📤</button>
+        </div>
+        <div class="footer">
+            <p>Powered by AI | Inategemea Akili Bandia</p>
+        </div>
+    </div>
+    
+    <script>
+        let waitingForPhone = false;
+        let waitingForName = false;
+        let waitingForBloodType = false;
+        let waitingForRegion = false;
+        let collectedData = {};
+        
+        function addMessage(text, isUser = false) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            messageDiv.innerHTML = `<div class="message-bubble">${text}</div>`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function addTypingIndicator() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot-message';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = '<div class="typing">Pandisha kidogo...</div>';
+            messagesDiv.appendChild(typingDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function removeTypingIndicator() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+        
+        function startRegistration() {
+            addMessage("📝 *Kujiandikisha Kuchangia Damu*\n\nTafadhali nipe namba yako ya simu kuanza mchakato wa kujiandikisha.\n\nMfano: 0712345678");
+            waitingForPhone = true;
+            waitingForName = false;
+            waitingForBloodType = false;
+            waitingForRegion = false;
+            
+            // Show phone input
+            setTimeout(() => {
+                addPhoneInput();
+            }, 500);
+        }
+        
+        function addPhoneInput() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const inputDiv = document.createElement('div');
+            inputDiv.className = 'message bot-message';
+            inputDiv.id = 'phoneInputDiv';
+            inputDiv.innerHTML = `
+                <div class="message-bubble">
+                    <div class="phone-input">
+                        <input type="tel" id="chatPhoneInput" placeholder="0712345678">
+                        <button onclick="submitPhone()">Wasilisha</button>
+                    </div>
+                </div>
+            `;
+            messagesDiv.appendChild(inputDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        async function submitPhone() {
+            const phoneInput = document.getElementById('chatPhoneInput');
+            const phone = phoneInput.value.trim();
+            
+            if (!phone || phone.length < 10) {
+                addMessage("Tafadhali ingiza namba halali ya simu (Mfano: 0712345678)", false);
+                return;
+            }
+            
+            addMessage(phone, true);
+            collectedData.phone = phone;
+            
+            // Remove the input div
+            const inputDiv = document.getElementById('phoneInputDiv');
+            if (inputDiv) inputDiv.remove();
+            
+            addTypingIndicator();
+            setTimeout(() => {
+                removeTypingIndicator();
+                addMessage("✅ Namba yako imepokelewa! Tafadhali nipe jina lako kamili:", false);
+                waitingForPhone = false;
+                waitingForName = true;
+                addNameInput();
+            }, 1000);
+        }
+        
+        function addNameInput() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const inputDiv = document.createElement('div');
+            inputDiv.className = 'message bot-message';
+            inputDiv.id = 'nameInputDiv';
+            inputDiv.innerHTML = `
+                <div class="message-bubble">
+                    <div class="phone-input">
+                        <input type="text" id="chatNameInput" placeholder="Mfano: John Mbeki">
+                        <button onclick="submitName()">Wasilisha</button>
+                    </div>
+                </div>
+            `;
+            messagesDiv.appendChild(inputDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function submitName() {
+            const nameInput = document.getElementById('chatNameInput');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                addMessage("Tafadhali ingiza jina lako kamili.", false);
+                return;
+            }
+            
+            addMessage(name, true);
+            collectedData.full_name = name;
+            
+            const inputDiv = document.getElementById('nameInputDiv');
+            if (inputDiv) inputDiv.remove();
+            
+            addTypingIndicator();
+            setTimeout(() => {
+                removeTypingIndicator();
+                addMessage("🩸 Sasa, nipe aina yako ya damu:\n\nChagua: A+, A-, B+, B-, O+, O-, AB+, AB-", false);
+                waitingForName = false;
+                waitingForBloodType = true;
+                addBloodTypeButtons();
+            }, 1000);
+        }
+        
+        function addBloodTypeButtons() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const buttonDiv = document.createElement('div');
+            buttonDiv.className = 'message bot-message';
+            buttonDiv.id = 'bloodTypeDiv';
+            buttonDiv.innerHTML = `
+                <div class="message-bubble">
+                    <div class="quick-replies">
+                        <div class="quick-reply" onclick="selectBloodType('A+')">A+</div>
+                        <div class="quick-reply" onclick="selectBloodType('A-')">A-</div>
+                        <div class="quick-reply" onclick="selectBloodType('B+')">B+</div>
+                        <div class="quick-reply" onclick="selectBloodType('B-')">B-</div>
+                        <div class="quick-reply" onclick="selectBloodType('O+')">O+</div>
+                        <div class="quick-reply" onclick="selectBloodType('O-')">O-</div>
+                        <div class="quick-reply" onclick="selectBloodType('AB+')">AB+</div>
+                        <div class="quick-reply" onclick="selectBloodType('AB-')">AB-</div>
+                    </div>
+                </div>
+            `;
+            messagesDiv.appendChild(buttonDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function selectBloodType(bloodType) {
+            addMessage(bloodType, true);
+            collectedData.blood_type = bloodType;
+            
+            const buttonDiv = document.getElementById('bloodTypeDiv');
+            if (buttonDiv) buttonDiv.remove();
+            
+            addTypingIndicator();
+            setTimeout(() => {
+                removeTypingIndicator();
+                addMessage("📍 Tafadhali nipe mkoa na wilaya yako.\n\nMfano: Morogoro, Morogoro", false);
+                waitingForBloodType = false;
+                waitingForRegion = true;
+                addRegionInput();
+            }, 1000);
+        }
+        
+        function addRegionInput() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const inputDiv = document.createElement('div');
+            inputDiv.className = 'message bot-message';
+            inputDiv.id = 'regionInputDiv';
+            inputDiv.innerHTML = `
+                <div class="message-bubble">
+                    <div class="phone-input">
+                        <input type="text" id="chatRegionInput" placeholder="Mkoa, Wilaya (Mfano: Morogoro, Morogoro)">
+                        <button onclick="submitRegion()">Wasilisha</button>
+                    </div>
+                </div>
+            `;
+            messagesDiv.appendChild(inputDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        async function submitRegion() {
+            const regionInput = document.getElementById('chatRegionInput');
+            const regionText = regionInput.value.trim();
+            
+            if (!regionText) {
+                addMessage("Tafadhali ingiza mkoa na wilaya yako.", false);
+                return;
+            }
+            
+            addMessage(regionText, true);
+            
+            const parts = regionText.split(',');
+            collectedData.region = parts[0].trim();
+            collectedData.district = parts.length > 1 ? parts[1].trim() : parts[0].trim();
+            
+            const inputDiv = document.getElementById('regionInputDiv');
+            if (inputDiv) inputDiv.remove();
+            
+            addTypingIndicator();
+            setTimeout(async () => {
+                removeTypingIndicator();
+                
+                // Submit to API
+                try {
+                    const response = await fetch('/donor/api/register/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            full_name: collectedData.full_name,
+                            phone: collectedData.phone,
+                            blood_type: collectedData.blood_type,
+                            region: collectedData.region,
+                            district: collectedData.district,
+                            is_eligible: true
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        addMessage(`✅ ${data.message_sw || 'Umefanikiwa kujisajili! Asante kwa kujitolea kuchangia damu!'}\n\nJina: ${collectedData.full_name}\nSimu: ${collectedData.phone}\nDamu: ${collectedData.blood_type}\nMkoa: ${collectedData.region}\nWilaya: ${collectedData.district}\n\nKaribu katika familia ya wachangiaji damu! 🩸`, false);
+                        
+                        // Reset
+                        waitingForRegion = false;
+                        collectedData = {};
+                    } else {
+                        addMessage("❌ Samahani, kulikuwa na hitilafu wakati wa kujiandikisha. Tafadhali jaribu tena au tembelea ukurasa wa kujiandikisha.", false);
+                    }
+                } catch (error) {
+                    addMessage("❌ Hitilafu ya mtandao. Tafadhali hakikisha server inaendesha na ujaribu tena.", false);
+                }
+            }, 1000);
+        }
+        
+        function checkEligibility() {
+            addMessage("✅ *Sifa za Kuchangia Damu Tanzania:*\n\n✓ Umri: Miaka 18-65\n✓ Uzito: Zaidi ya kilo 50\n✓ Hakuna malaria au homa\n✓ Hakuna ugonjwa sugu\n✓ Mwisho wa kuchangia: Zaidi ya miezi 3\n\nJe, unakidhi sifa hizi zote? Kama ndio, unaweza kuchangia damu!", false);
+        }
+        
+        function showBloodTypes() {
+            addMessage("🩸 *Aina za Damu na Wanaoweza Kuchangia:*\n\n• O- : Watu wote (Universal Donor)\n• O+ : O+, A+, B+, AB+\n• A- : A-, A+, AB-, AB+\n• A+ : A+, AB+\n• B- : B-, B+, AB-, AB+\n• B+ : B+, AB+\n• AB- : AB-, AB+\n• AB+ : AB+ tu (Universal Recipient)\n\nUna aina gani ya damu? Unaweza kuchangia kwa wengi!", false);
+        }
+        
+        function emergencyHelp() {
+            addMessage("🚨 *DHARURA YA DAMU!*\n\nTafadhali piga simu:\n• Mfumo wa Taifa wa Damu: 199\n• Hospitali yako ya karibu\n\nAu tumia mfumo wetu wa dharura: /donor/emergency/\n\nMungu awasaidie wagonjwa!", false);
+        }
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            addMessage(message, true);
+            input.value = '';
+            
+            // Handle different intents
+            const lowerMsg = message.toLowerCase();
+            
+            if (lowerMsg.includes('sajili') || lowerMsg.includes('register')) {
+                startRegistration();
+            } else if (lowerMsg.includes('sifa') || lowerMsg.includes('eligibility')) {
+                checkEligibility();
+            } else if (lowerMsg.includes('damu') || lowerMsg.includes('blood')) {
+                showBloodTypes();
+            } else if (lowerMsg.includes('dharura') || lowerMsg.includes('emergency')) {
+                emergencyHelp();
+            } else if (lowerMsg.includes('asante') || lowerMsg.includes('thank')) {
+                addMessage("Karibu sana! Asante kwa kuwa tayari kuokoa maisha. Je, ninakusaidia na kitu kingine?", false);
+            } else if (waitingForPhone) {
+                // Handle phone input from text
+                if (message.match(/^[0-9]{10,12}$/)) {
+                    collectedData.phone = message;
+                    addMessage("✅ Namba yako imepokelewa! Tafadhali nipe jina lako kamili:", false);
+                    waitingForPhone = false;
+                    waitingForName = true;
+                    addNameInput();
+                } else {
+                    addMessage("Tafadhali ingiza namba halali ya simu (Mfano: 0712345678)", false);
+                }
+            } else {
+                addMessage("Samahani, sikuelewa vizuri. Tafadhali chagua chaguo kutoka kwenye orodha:\n\n• 'sajili' - Kujiandikisha\n• 'sifa' - Sifa za kuchangia\n• 'damu' - Aina za damu\n• 'dharura' - Dharura", false);
+            }
+        }
+        
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

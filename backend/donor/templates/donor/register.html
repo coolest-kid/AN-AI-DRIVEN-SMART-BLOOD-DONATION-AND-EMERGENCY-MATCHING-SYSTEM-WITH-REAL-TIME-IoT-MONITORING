@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jisajili Kuchangia Damu | Blood Donation Tanzania</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .form-content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #d32f2f;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.success {
+            background: #4caf50;
+            color: white;
+            display: block;
+        }
+        
+        .message.error {
+            background: #f44336;
+            color: white;
+            display: block;
+        }
+        
+        .message strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .autocomplete-list {
+            border: 1px solid #ddd;
+            border-top: none;
+            max-height: 150px;
+            overflow-y: auto;
+            background: white;
+            position: absolute;
+            width: calc(100% - 24px);
+            z-index: 10;
+        }
+        
+        .autocomplete-list div {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        
+        .autocomplete-list div:hover {
+            background: #d32f2f;
+            color: white;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: #d32f2f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🩸 Jisajili Kuchangia Damu</h1>
+            <p>Save lives by donating blood in Tanzania</p>
+        </div>
+        
+        <div class="form-content">
+            <div id="message" class="message"></div>
+            
+            <form id="donorForm">
+                <div class="form-group">
+                    <label>Jina Kamili (Full Name) *</label>
+                    <input type="text" id="full_name" required placeholder="Mfano: John Mbeki">
+                </div>
+                
+                <div class="form-group">
+                    <label>Namba ya Simu (Phone) *</label>
+                    <input type="tel" id="phone" required placeholder="0712345678">
+                </div>
+                
+                <div class="form-group">
+                    <label>Aina ya Damu (Blood Type) *</label>
+                    <select id="blood_type" required>
+                        <option value="">Chagua Aina ya Damu</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" style="position: relative;">
+                    <label>Mkoa (Region) *</label>
+                    <input type="text" id="region" required placeholder="Anza kuandika jina la mkoa...">
+                    <div id="regionSuggestions" class="autocomplete-list" style="display: none;"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Wilaya (District) *</label>
+                    <select id="district" required disabled>
+                        <option value="">Chagua mkoa kwanza</option>
+                    </select>
+                </div>
+                
+                <button type="submit">✅ Jisajili Sasa</button>
+            </form>
+            
+            <div class="back-link">
+                <a href="/">← Back to Home</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 Mfumo wa Damu Tanzania | Together we save lives</p>
+        </div>
+    </div>
+    
+    <script>
+        // Full Tanzania regions and districts data
+        const locations = {
+            'Arusha': ['Arusha City', 'Arusha DC', 'Karatu', 'Longido', 'Meru', 'Monduli', 'Ngorongoro'],
+            'Dar es Salaam': ['Ilala', 'Kinondoni', 'Kigamboni', 'Temeke', 'Ubungo'],
+            'Dodoma': ['Bahi', 'Chamwino', 'Chemba', 'Dodoma City', 'Kongwa', 'Mpwapwa'],
+            'Geita': ['Bukombe', 'Chato', 'Geita', 'Mbogwe', 'Nyang\'hwale'],
+            'Iringa': ['Iringa DC', 'Iringa Municipal', 'Kilolo', 'Mafinga', 'Mufindi'],
+            'Kagera': ['Biharamulo', 'Bukoba DC', 'Bukoba Municipal', 'Karagwe', 'Kyerwa', 'Misenyi', 'Muleba', 'Ngara'],
+            'Kigoma': ['Buhigwe', 'Kakonko', 'Kasulu DC', 'Kasulu Town', 'Kibondo', 'Kigoma DC', 'Kigoma-Ujiji', 'Uvinza'],
+            'Kilimanjaro': ['Hai', 'Moshi DC', 'Moshi Municipal', 'Mwanga', 'Rombo', 'Same', 'Siha'],
+            'Lindi': ['Kilwa', 'Lindi DC', 'Lindi Municipal', 'Liwale', 'Nachingwea', 'Ruangwa'],
+            'Manyara': ['Babati DC', 'Babati Town', 'Hanang', 'Kiteto', 'Mbulu', 'Simanjiro'],
+            'Mara': ['Bunda', 'Butiama', 'Musoma DC', 'Musoma Municipal', 'Rorya', 'Serengeti', 'Tarime'],
+            'Mbeya': ['Busokelo', 'Chunya', 'Kyela', 'Mbarali', 'Mbeya City', 'Mbeya DC', 'Rungwe'],
+            'Morogoro': ['Gairo', 'Kilosa', 'Mvomero', 'Morogoro DC', 'Morogoro Municipal', 'Ulanga', 'Malinyi'],
+            'Mtwara': ['Masasi', 'Mtwara DC', 'Mtwara Municipal', 'Nanyumbu', 'Newala', 'Tandahimba'],
+            'Mwanza': ['Buchosa', 'Ilemela', 'Kwimba', 'Magu', 'Misungwi', 'Nyamagana', 'Sengerema', 'Ukerewe'],
+            'Njombe': ['Ludewa', 'Makete', 'Makambako Town', 'Njombe DC', 'Njombe Town', 'Wanging\'ombe'],
+            'Pwani': ['Bagamoyo', 'Chalinze', 'Kibaha DC', 'Kibaha Town', 'Kisarawe', 'Mafia', 'Mkuranga', 'Rufiji'],
+            'Rukwa': ['Kalambo', 'Nkasi', 'Sumbawanga DC', 'Sumbawanga Municipal'],
+            'Ruvuma': ['Mbinga', 'Madaba', 'Namtumbo', 'Nyasa', 'Songea DC', 'Songea Municipal', 'Tunduru'],
+            'Shinyanga': ['Kahama DC', 'Kahama Town', 'Kishapu', 'Msalala', 'Shinyanga DC', 'Shinyanga Municipal', 'Ushetu'],
+            'Simiyu': ['Bariadi', 'Busega', 'Itilima', 'Maswa', 'Meatu'],
+            'Singida': ['Ikungi', 'Iramba', 'Manyoni', 'Mkalama', 'Singida DC', 'Singida Municipal'],
+            'Songwe': ['Ileje', 'Mbozi', 'Momba', 'Songwe', 'Tunduma'],
+            'Tabora': ['Igunga', 'Kaliua', 'Nzega', 'Sikonge', 'Tabora DC', 'Tabora Municipal', 'Urambo', 'Uyui'],
+            'Tanga': ['Handeni', 'Kilindi', 'Korogwe', 'Lushoto', 'Muheza', 'Mkinga', 'Pangani', 'Tanga City']
+        };
+
+        // Get DOM elements
+        const regionInput = document.getElementById('region');
+        const districtSelect = document.getElementById('district');
+        const regionSuggestions = document.getElementById('regionSuggestions');
+
+        // Autocomplete for region
+        regionInput.addEventListener('input', function() {
+            const value = this.value.toLowerCase();
+            regionSuggestions.innerHTML = '';
+            
+            if (value.length < 1) {
+                regionSuggestions.style.display = 'none';
+                return;
+            }
+            
+            const matches = Object.keys(locations).filter(region => 
+                region.toLowerCase().includes(value)
+            );
+            
+            if (matches.length > 0) {
+                regionSuggestions.style.display = 'block';
+                matches.forEach(region => {
+                    const div = document.createElement('div');
+                    div.textContent = region;
+                    div.onclick = () => {
+                        regionInput.value = region;
+                        regionSuggestions.style.display = 'none';
+                        updateDistricts(region);
+                    };
+                    regionSuggestions.appendChild(div);
+                });
+            } else {
+                regionSuggestions.style.display = 'none';
+            }
+        });
+
+        // Close suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target !== regionInput) {
+                regionSuggestions.style.display = 'none';
+            }
+        });
+
+        // Update districts based on selected region
+        function updateDistricts(region) {
+            if (locations[region]) {
+                districtSelect.disabled = false;
+                districtSelect.innerHTML = '<option value="">Chagua wilaya</option>';
+                locations[region].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district;
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+            } else {
+                districtSelect.disabled = true;
+                districtSelect.innerHTML = '<option value="">Chagua mkoa kwanza</option>';
+            }
+        }
+
+        // When region is manually typed and blurred, check if valid
+        regionInput.addEventListener('blur', function() {
+            const region = this.value;
+            if (locations[region]) {
+                updateDistricts(region);
+            } else {
+                districtSelect.disabled = true;
+                districtSelect.innerHTML = '<option value="">Chagua mkoa halali</option>';
+            }
+        });
+
+        // Form submission
+        document.getElementById('donorForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const messageDiv = document.getElementById('message');
+            messageDiv.className = 'message';
+            messageDiv.style.display = 'none';
+            
+            const region = document.getElementById('region').value;
+            const district = document.getElementById('district').value;
+            
+            // Validate region exists
+            if (!locations[region]) {
+                messageDiv.className = 'message error';
+                messageDiv.innerHTML = '<strong>❌ Hitilafu!</strong><br>Tafadhali chagua mkoa halali kutoka kwenye mapendekezo.';
+                messageDiv.style.display = 'block';
+                return;
+            }
+            
+            const formData = {
+                full_name: document.getElementById('full_name').value,
+                phone: document.getElementById('phone').value,
+                blood_type: document.getElementById('blood_type').value,
+                region: region,
+                district: district,
+                is_eligible: true
+            };
+            
+            // Show loading
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = 'Inasubiri...';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/donor/api/register/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    messageDiv.className = 'message success';
+                    messageDiv.innerHTML = `
+                        <strong>✅ ${data.message_sw || 'Umefanikiwa kujisajili!'}</strong><br>
+                        Karibu katika familia ya wachangiaji damu! 🩸
+                    `;
+                    document.getElementById('donorForm').reset();
+                    districtSelect.disabled = true;
+                    districtSelect.innerHTML = '<option value="">Chagua mkoa kwanza</option>';
+                    messageDiv.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    let errorMsg = data.message_sw || data.message_en || JSON.stringify(data.errors);
+                    messageDiv.className = 'message error';
+                    messageDiv.innerHTML = `<strong>❌ Hitilafu!</strong><br>${errorMsg}`;
+                }
+            } catch (error) {
+                messageDiv.className = 'message error';
+                messageDiv.innerHTML = '<strong>❌ Hitilafu ya mtandao!</strong><br>Tafadhali hakikisha server inaendesha na ujaribu tena.';
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

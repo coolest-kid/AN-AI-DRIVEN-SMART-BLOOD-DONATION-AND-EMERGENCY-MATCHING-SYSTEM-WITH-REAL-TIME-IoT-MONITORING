@@ -1,0 +1,308 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | Blood Donation System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2196f3;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #2196f3;
+            margin-bottom: 15px;
+        }
+        
+        .blood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+        }
+        
+        .blood-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .blood-type {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .blood-quantity {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .low-stock {
+            color: #f44336;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .btn {
+    background: #2196f3;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-emergency {
+    background: #d32f2f;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+    color: #666;
+}
+
+.nav-links {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-links a {
+    background: #2196f3;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-links a img {
+    width: 16px;
+    height: 16px;
+}
+      
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👤 Staff Dashboard</h1>
+            <p>Welcome, {{ request.user.username }} | Hospital Blood Management</p>
+        </div>
+        
+       <div class="nav-links">
+    <a href="/donor/emergency/" class="nav-btn" style="color:white;">
+        <img src="{% static 'images/emergency.png' %}" style="width:40px; height:40px;">
+        <span>New Emergency Request</span>
+    </a>
+    <a href="/donor/stock/" class="nav-btn">
+        <img src="{% static 'images/inventory.png' %}" style="width:40px; height:40px; border-radius: 10px;">
+        <span>View Blood Stock</span>
+    </a>
+    <a href="/donor/chatbot/" class="nav-btn">
+        <img src="{% static 'images/chatbot.png' %}" style="width:40px; height:40px; border-radius: 20px;">
+        <span>Chatbot</span>
+    </a>
+    <a href="/forecast/" class="nav-btn">
+        <img src="{% static 'images/forecast.png' %}" style="width:40px; height:40px; border-radius: 20px;">
+        <span>AI Forecast</span>
+    </a>
+    <button onclick="recordDonation()" style="background:#2196f3; border-radius: 10px; border: none; color: white; padding: 10px 20px; cursor: pointer;"><span>Record Donation</span></button>
+
+    <a href="/donor/logout/" class="nav-btn" style="background-color: white">
+        <img src="{% static 'images/logout.jpg' %}" style="width:40px; height:40px; border-radius: 20px;">
+    </a>
+</div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Donors</h3>
+                <div class="stat-number" id="totalDonors">--</div>
+            </div>
+            <div class="stat-card">
+                <h3>Blood Units</h3>
+                <div class="stat-number" id="totalUnits">--</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Emergencies</h3>
+                <div class="stat-number" id="activeEmergencies">--</div>
+            </div>
+        </div>
+        <div class="section">
+         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+        <img src="{% static 'images/inventory.png' %}" style="width:90px; height:90px; border-radius: 20px;">
+        <h2 style="margin: 0;">Current Blood Inventory</h2>
+    </div>
+    <div id="inventoryGrid" class="blood-grid">Loading...</div>
+        </div>
+        
+        <div class="section">
+             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+            <img src="{% static 'images/emergencyR.jpg' %}" style="width:100px; height:70px;"> 
+            <h2 style="margin: 0;">Recent Emergency Requests</h2>
+             </div>
+            <div style="overflow-x: auto;">
+                <table id="emergencyTable">
+                    <thead>
+                        <tr><th>Hospital</th><th>Patient</th><th>Blood Type</th><th>Status</th><th>Time</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="5">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>⚠️ Staff Access Only - You can view blood inventory and emergencies. Contact admin for user management.</p>
+        </div>
+    </div>
+    
+    <script>
+        async function loadDashboard() {
+            try {
+                // Load donors
+                const donorsRes = await fetch('/donor/api/donors/');
+                const donors = await donorsRes.json();
+                document.getElementById('totalDonors').innerText = donors.length;
+                
+                // Load inventory
+                const invRes = await fetch('/donor/api/inventory/');
+                const inventory = await invRes.json();
+                let totalUnits = 0;
+                const invGrid = document.getElementById('inventoryGrid');
+                invGrid.innerHTML = '';
+                inventory.forEach(item => {
+                    totalUnits += item.quantity_units;
+                    const isLow = item.quantity_units < 10;
+                    invGrid.innerHTML += `
+                        <div class="blood-card">
+                            <div class="blood-type">${item.blood_type}</div>
+                            <div class="blood-quantity ${isLow ? 'low-stock' : ''}">${item.quantity_units}</div>
+                            <div>${isLow ? '⚠️ Low' : '✅ Stocked'}</div>
+                        </div>
+                    `;
+                });
+                document.getElementById('totalUnits').innerText = totalUnits;
+                
+                // Load emergencies
+                const emergRes = await fetch('/donor/api/emergencies/');
+                const emergencies = await emergRes.json();
+                const active = emergencies.filter(e => e.status === 'pending').length;
+                document.getElementById('activeEmergencies').innerText = active;
+                
+                const tbody = document.querySelector('#emergencyTable tbody');
+                tbody.innerHTML = '';
+                emergencies.slice(0, 10).forEach(e => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${e.hospital_name}</td>
+                            <td>${e.patient_name}</td>
+                            <td><strong>${e.required_blood_type}</strong></td>
+                            <td style="color: ${e.status === 'pending' ? '#f44336' : '#4caf50'}">${e.status}</td>
+                            <td>${new Date(e.created_at).toLocaleTimeString()}</td>
+                        </tr>
+                    `;
+                });
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        loadDashboard();
+        setInterval(loadDashboard, 30000);
+
+                        
+                function recordDonation() {
+                    let phone = prompt("Donor phone number:");
+                    let hospital = prompt("Hospital name:");
+                    fetch('/donor/api/record-donation/', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({phone: phone, hospital: hospital})
+                    }).then(r=>r.json()).then(data=>alert(data.message_sw));
+                }
+
+    </script>
+</body>
+</html>
